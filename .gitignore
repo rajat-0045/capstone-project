@@ -1,28 +1,9 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
+*.pt
+*.h5
+*.mp4
+*.jpg
+*.png
 
-# Virtual Environments
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# Database files
-*.db
-*.sqlite3
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Optional: Ignore large model files if not using Git LFS
-# *.pt
-# *.h5
+static/unique/
+static/outputvideo/
+test/
