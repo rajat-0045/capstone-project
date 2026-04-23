@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>HUMAN SUSPICIOUS ACTIVITY - LOGIN</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Font Awesome icons (free version) - Using newer version -->
+  <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js" crossorigin="anonymous"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700|Roboto+Slab:400,100,300,700" rel="stylesheet">
+  
+  <!-- Bootstrap 3.4.1 CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  
+  <!-- jQuery and Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/he/1.2.0/he.js" integrity="sha512-o4gKX6jcK0rdciOZ9X8COYkV9gviTJAbYEVW8aC3OgIRuaKDmcT9/OFXBVzHSSOxiTjsTktqrUvCUrHkQHSn9Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
+                  url('https://i.pcmag.com/imagery/articles/04Z6rdnwWyBDvGXikvCTzTM-1.fit_lim.v1668890526.jpg');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Navbar Styling - Matching previous themes */
+    .navbar {
+      margin-bottom: 0;
+      border-radius: 0;
+      border: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-inverse .navbar-brand {
+      color: white;
+      font-size: 24px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .navbar-inverse .navbar-brand:hover {
+      color: #ffd700 !important;
+      transform: scale(1.05);
+    }
+
+    .navbar-inverse .navbar-nav > li > a {
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .navbar-inverse .navbar-nav > li > a:hover {
+      color: #ffd700 !important;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-inverse .navbar-nav > li > a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #ffd700;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .navbar-inverse .navbar-nav > li > a:hover::after {
+      width: 80%;
+    }
+
+    /* Main Container */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 70px);
+      padding: 40px 20px;
+    }
+
+    /* Form Card Styling - Matching previous themes */
+    #form1, #form2 {
+      width: 450px;
+      max-width: 100%;
+      margin: auto;
+      padding: 40px 45px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+      color: #333;
+      display: none;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    #form1.active, #form2.active {
+      display: block;
+    }
+
+    #form1:hover, #form2:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 55px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Header Styling */
+    #form1 h2, #form2 h2 {
+      color: #667eea;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+
+    #form1 h2::after, #form2 h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+      margin: 20px 0 30px 0;
+    }
+
+    /* Form Group Styling */
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    label {
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .form-control {
+      height: 50px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      outline: none;
+    }
+
+    /* Input with icon styling */
+    .input-icon-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 16px;
+      color: #667eea;
+      font-size: 16px;
+    }
+
+    .input-with-icon {
+      padding-left: 45px !important;
+    }
+
+    /* Button Styling */
+    .btn-success {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      color: white;
+      width: 100%;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-success:hover {
+      transform: scale(1.02);
+      box-shadow: 0 7px 25px rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+
+    .btn-success::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-success:hover::after {
+      width: 400px;
+      height: 400px;
+    }
+
+    /* Link Styling */
+    p {
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    p a {
+      color: #667eea;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    p a:hover {
+      color: #764ba2;
+      border-bottom-color: #764ba2;
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Security Badge */
+    .security-badge {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(102, 126, 234, 0.05);
+      border-radius: 12px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .security-badge i {
+      color: #667eea;
+      margin: 0 5px;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      .container {
+        padding: 20px 15px;
+        min-height: calc(100vh - 60px);
+      }
+
+      #form1, #form2 {
+        padding: 30px 25px;
+        width: 100%;
+      }
+
+      .navbar-brand {
+        font-size: 20px !important;
+      }
+
+      #form1 h2, #form2 h2 {
+        font-size: 26px;
+      }
+    }
+
+    /* Error/Success Message Styling (if any flash messages exist) */
+    .alert {
+      border-radius: 12px;
+      border: none;
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .alert-success {
+      background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+      color: #155724;
+    }
+
+    .alert-danger {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: #721c24;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Password strength indicator (optional enhancement) */
+    .password-strength {
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      width: 0;
+      transition: all 0.3s ease;
+    }
+
+    /* Placeholder styling */
+    ::placeholder {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* Glyphicon to Font Awesome mapping */
+    .glyphicon-user:before {
+      content: "\f007";
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>                        
+      </button>
+      <a class="navbar-brand" data-value="#form1" onclick="toggleform(event)">
+        <i class="fas fa-shield-alt" style="margin-right: 10px;"></i> 
+        SUSPICIOUS ACTIVITY
+      </a>
+    </div>
+    <div class="collapse navbar-collapse" id="myNavbar">
+      <ul class="nav navbar-nav navbar-right">
+        <li><a data-value="#form1" onclick="toggleform(event)">
+          <i class="fas fa-sign-in-alt" style="margin-right: 5px;"></i> Login
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  
+<div class="container">
+    <!-- Login Form -->
+    <form method="post" action="{{ url_for('userlog')}}" id="form1" class="active">
+      <center>
+        <h2>
+          <i class="fas fa-lock" style="margin-right: 10px; color: #667eea;"></i> 
+          User Login
+        </h2>
+      </center>
+      <hr>
+      
+      <div class="form-group">
+        <label for="username">
+          <i class="fas fa-user" style="margin-right: 5px; color: #667eea;"></i> 
+          Username
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" class="form-control input-with-icon" id="username" placeholder="Enter your username" name="name" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">
+          <i class="fas fa-key" style="margin-right: 5px; color: #667eea;"></i> 
+          Password
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" class="form-control input-with-icon" id="password" placeholder="Enter your password" name="password" required>
+        </div>
+      </div>
+      
+      <button type="submit" class="btn btn-success">
+        <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i> 
+        Login to Dashboard
+      </button>
+      
+      <p>
+        Don't have an account? 
+        <a data-value="#form2" onclick="toggleform(event)">
+          <i class="fas fa-user-plus" style="margin-right: 5px;"></i> 
+          Sign up here
+        </a>
+      </p>
+      
+      <div class="security-badge">
+        <i class="fas fa-shield-alt"></i> 
+        Secure Login • 256-bit SSL Encryption 
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </form>
+
+    <!-- Registration Form -->
+    <form method="post" action="{{ url_for('userreg')}}" id="form2">
+      <center>
+        <h2>
+          <i class="fas fa-user-plus" style="margin-right: 10px; color: #667eea;"></i> 
+          User Registration
+        </h2>
+      </center>
+      <hr>
+      
+      <div class="form-group">
+        <label for="username">
+          <i class="fas fa-user" style="margin-right: 5px; color: #667eea;"></i> 
+          Username
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input type="text" class="form-control input-with-icon" id="username" placeholder="Choose a username" name="name" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">
+          <i class="fas fa-envelope" style="margin-right: 5px; color: #667eea;"></i> 
+          Email Address
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" class="form-control input-with-icon" id="email" placeholder="Enter your email" name="email" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">
+          <i class="fas fa-phone-alt" style="margin-right: 5px; color: #667eea;"></i> 
+          Mobile Number
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-phone-alt input-icon"></i>
+          <input type="tel" class="form-control input-with-icon" id="phone" placeholder="Enter mobile number" name="phone" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">
+          <i class="fas fa-key" style="margin-right: 5px; color: #667eea;"></i> 
+          Password
+        </label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" class="form-control input-with-icon" id="password" placeholder="Create a password" name="password" required>
+        </div>
+        <!-- Password strength indicator (optional enhancement) -->
+        <div class="password-strength">
+          <div class="password-strength-bar" id="password-strength-bar"></div>
+        </div>
+        <small style="color: #999; margin-top: 5px; display: block;">
+          <i class="fas fa-info-circle"></i> 
+          Use at least 8 characters with letters and numbers
+        </small>
+      </div>
+      
+      <button type="submit" class="btn btn-success">
+        <i class="fas fa-user-check" style="margin-right: 8px;"></i> 
+        Create Account
+      </button>
+      
+      <p>
+        Already have an account? 
+        <a data-value="#form1" onclick="toggleform(event)">
+          <i class="fas fa-sign-in-alt" style="margin-right: 5px;"></i> 
+          Sign in here
+        </a>
+      </p>
+      
+      <div class="security-badge">
+        <i class="fas fa-shield-alt"></i> 
+        Your information is protected • GDPR Compliant 
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </form>
+</div>
+
+<script>
+    // Toggle between login and registration forms
+    function toggleform(e) {
+        e.preventDefault();
+        var Id = e.target.getAttribute('data-value');
+        
+        // If the clicked element doesn't have data-value, check parent
+        if (!Id) {
+            Id = e.target.parentElement.getAttribute('data-value');
+        }
+        
+        let Items = ['#form1', '#form2'];
+        Items.map(function(item) {
+            if(Id === item) {
+                $(item).addClass("active");
+            } else {
+                $(item).removeClass("active");
+            }
+        });
+    }
+
+    // Optional: Password strength indicator
+    $(document).ready(function() {
+        $('#form2 #password').on('keyup', function() {
+            var password = $(this).val();
+            var strength = 0;
+            
+            if (password.length >= 8) strength += 25;
+            if (password.match(/[a-z]+/)) strength += 25;
+            if (password.match(/[A-Z]+/)) strength += 25;
+            if (password.match(/[0-9]+/)) strength += 25;
+            
+            $('#password-strength-bar').css('width', strength + '%');
+            
+            if (strength < 50) {
+                $('#password-strength-bar').css('background', '#ff4444');
+            } else if (strength < 75) {
+                $('#password-strength-bar').css('background', '#ffaa00');
+            } else {
+                $('#password-strength-bar').css('background', '#00c851');
+            }
+        });
+    });
+
+    // Handle navbar brand click
+    $('.navbar-brand').on('click', function(e) {
+        var value = $(this).data('value');
+        toggleform({target: {getAttribute: function() { return value }}, preventDefault: function(){}});
+    });
+
+    // Convert Bootstrap 3 glyphicons to Font Awesome
+    $('.glyphicon-user').each(function() {
+        $(this).removeClass('glyphicon glyphicon-user').addClass('fas fa-user');
+    });
+</script>
+
+<!-- Handle any flash messages if they exist (uncomment if needed) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 9999; max-width: 350px;">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade in" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+</body>
+</html>

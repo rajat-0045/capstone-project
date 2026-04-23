@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Video Summarization</title>
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="http://127.0.0.1:5000/static/css/styles.css" rel="stylesheet" />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                position: relative;
+                min-height: 100vh;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%),
+                            url('data:image/jpeg;base64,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');
+                background-size: cover;
+                background-position: center;
+                z-index: -1;
+            }
+
+            /* Navigation Styling - Matching previous theme */
+            .navbar {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                padding: 1rem 0;
+            }
+
+            .navbar-brand {
+                color: white !important;
+                font-size: 24px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .navbar-brand:hover {
+                color: #ffd700 !important;
+                transform: scale(1.05);
+            }
+
+            .navbar-nav .nav-link {
+                color: white !important;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                position: relative;
+                margin-left: 15px;
+            }
+
+            .navbar-nav .nav-link:hover {
+                color: #ffd700 !important;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 5px;
+            }
+
+            .navbar-nav .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: #ffd700;
+                transition: all 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .navbar-nav .nav-link:hover::after {
+                width: 80%;
+            }
+
+            /* Card Styling - Matching previous theme */
+            #Box {
+                padding: 35px;
+                background: rgba(255, 255, 255, 0.95);
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                transition: all 0.3s ease;
+                color: #333;
+                height: auto;
+                min-height: 450px;
+                margin-bottom: 30px;
+                animation: fadeInUp 0.6s ease-out;
+            }
+
+            #Box:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            #Box h3 {
+                color: #667eea;
+                font-size: 28px;
+                font-weight: 700;
+                margin-bottom: 20px;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+                position: relative;
+                display: inline-block;
+                padding-bottom: 10px;
+            }
+
+            #Box h3::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: linear-gradient(90deg, #667eea, #764ba2);
+                border-radius: 2px;
+            }
+
+            hr {
+                border: none;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+                margin: 20px 0;
+            }
+
+            /* Form Styling */
+            .form-control {
+                height: 50px;
+                border: 2px solid #e0e0e0;
+                border-radius: 10px;
+                padding: 10px 20px;
+                font-size: 16px;
+                transition: all 0.3s ease;
+                background: white;
+                margin-bottom: 15px;
+            }
+
+            .form-control:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                outline: none;
+            }
+
+            label {
+                font-weight: 600;
+                color: #555;
+                margin-bottom: 8px;
+                font-size: 14px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            /* Button Styling */
+            .btn-success {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border: none;
+                padding: 12px 30px;
+                font-size: 16px;
+                font-weight: 600;
+                border-radius: 50px;
+                transition: all 0.3s ease;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                color: white;
+                width: 100%;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .btn-success:hover {
+                transform: scale(1.02);
+                box-shadow: 0 7px 20px rgba(102, 126, 234, 0.6);
+                background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            }
+
+            .btn-success::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s, height 0.6s;
+            }
+
+            .btn-success:hover::after {
+                width: 300px;
+                height: 300px;
+            }
+
+            /* Video Container Styling */
+            #Box video {
+                width: 100%;
+                height: auto;
+                max-height: 250px;
+                border-radius: 15px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                margin-bottom: 15px;
+            }
+
+            /* Query Text Styling */
+            #Box p {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 10px;
+                font-size: 16px;
+                margin-top: 15px;
+                box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+            }
+
+            #Box p b {
+                color: #ffd700;
+            }
+
+            /* File Input Customization */
+            input[type="file"] {
+                padding: 10px;
+                background: #f8f9fa;
+                border: 2px dashed #667eea;
+                cursor: pointer;
+            }
+
+            input[type="file"]::-webkit-file-upload-button {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 8px 15px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-right: 10px;
+            }
+
+            input[type="file"]::-webkit-file-upload-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+
+            /* Animation */
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Row Spacing */
+            .row {
+                margin-top: 120px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            /* Responsive Design */
+            @media screen and (max-width: 768px) {
+                .row {
+                    margin-top: 100px;
+                    flex-direction: column;
+                    align-items: center;
+                }
+                
+                #Box {
+                    width: 95%;
+                    min-height: auto;
+                    padding: 25px;
+                    margin-bottom: 20px;
+                }
+
+                .navbar-brand {
+                    font-size: 18px !important;
+                }
+
+                .navbar-nav .nav-link {
+                    margin-left: 0;
+                    padding: 10px 15px;
+                }
+
+                #Box h3 {
+                    font-size: 24px;
+                }
+            }
+
+            /* Container Padding */
+            .container {
+                max-width: 1400px;
+                padding: 0 20px;
+            }
+        </style>
+    </head>
+    <body id="page-top">
+        <!-- Navigation - Updated with emoji icons -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand h1" href="/home">
+                    <i class="fas fa-video" style="margin-right: 10px;"></i> Input Video Summarization
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/logged"><i class="fas fa-exclamation-triangle" style="margin-right: 5px;"></i> SUSPICIOUS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/summary"><i class="fas fa-file-video" style="margin-right: 5px;"></i> Summarization</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/detectlive"><i class="fas fa-video" style="margin-right: 5px;"></i> Live Summarization</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-sign-out-alt" style="margin-right: 5px;"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="row">
+                <!-- Input Card -->
+                <div class="col-lg-4">
+                    <div id="Box">
+                        <center>
+                            <h3>
+                                <i class="fas fa-upload" style="margin-right: 10px; color: #667eea;"></i> 
+                                Summarization
+                            </h3>
+                        </center>
+                        <hr>
+                        <form method="post" action="/detectvideo">
+                            <label for="src">
+                                <i class="fas fa-file" style="margin-right: 5px; color: #667eea;"></i> 
+                                Source Video
+                            </label>
+                            <input type="file" name="src" id="src" class="form-control" required>
+                            
+                            <label for="query">
+                                <i class="fas fa-search" style="margin-right: 5px; color: #667eea;"></i> 
+                                Query
+                            </label>
+                            <input type="text" name="query" placeholder="Enter your search query..." id="query" class="form-control">
+                            
+                            <!-- Threat Detection Checkboxes -->
+                            <div style="text-align: left; margin-bottom: 20px; background: rgba(102, 126, 234, 0.05); padding: 15px; border-radius: 10px; border: 1px solid rgba(102, 126, 234, 0.2);">
+                                <label style="display: block; font-size: 13px; color: #667eea; margin-bottom: 10px;">
+                                    <i class="fas fa-shield-alt"></i> AUTONOMOUS OVERRIDE SENSORS
+                                </label>
+                                
+                                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <input type="checkbox" id="sf_toggle" name="sf_toggle" value="yes" checked style="width: 18px; height: 18px; margin-right: 10px; accent-color: #667eea;">
+                                    <label for="sf_toggle" style="margin: 0; font-size: 14px; text-transform: none; color: #444;">SlowFast Action Recognition</label>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <input type="checkbox" id="fire_toggle" name="fire_toggle" value="yes" checked style="width: 18px; height: 18px; margin-right: 10px; accent-color: #ff4444;">
+                                    <label for="fire_toggle" style="margin: 0; font-size: 14px; text-transform: none; color: #444;">Fire & Arson Detection</label>
+                                </div>
+                                <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                                    <input type="checkbox" id="weapon_toggle" name="weapon_toggle" value="yes" checked style="width: 18px; height: 18px; margin-right: 10px; accent-color: #ffaa00;">
+                                    <label for="weapon_toggle" style="margin: 0; font-size: 14px; text-transform: none; color: #444;">Weapon & Gun Detection</label>
+                                </div>
+                                <div style="display: flex; align-items: center;">
+                                    <input type="checkbox" id="accident_toggle" name="accident_toggle" value="yes" checked style="width: 18px; height: 18px; margin-right: 10px; accent-color: #764ba2;">
+                                    <label for="accident_toggle" style="margin: 0; font-size: 14px; text-transform: none; color: #444;">Accident Detection</label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-play" style="margin-right: 8px;"></i> 
+                                Analyze Video
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Input Video Card -->
+                <div class="col-lg-4">
+                    <div id="Box">
+                        <center>
+                            <h3>
+                                <i class="fas fa-file-import" style="margin-right: 10px; color: #667eea;"></i> 
+                                Input Video
+                            </h3>
+                        </center>
+                        <hr>
+                        {% if inputvideo %}
+                            <video controls autoplay>
+                                <source src="http://127.0.0.1:5000/{{inputvideo}}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <p>
+                                <i class="fas fa-question-circle" style="margin-right: 5px; color: #ffd700;"></i> 
+                                <b>Query:</b> {{query}}
+                            </p>
+                        {% else %}
+                            <div style="text-align: center; padding: 50px 0; color: #999;">
+                                <i class="fas fa-video" style="font-size: 64px; margin-bottom: 20px; color: #ddd;"></i>
+                                <p>No video selected yet</p>
+                                <p style="font-size: 14px;">Upload a video to analyze</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Output Video Card -->
+                <div class="col-lg-4">
+                    <div id="Box">
+                        <center>
+                            <h3>
+                                <i class="fas fa-file-export" style="margin-right: 10px; color: #667eea;"></i> 
+                                Output Video
+                            </h3>
+                        </center>
+                        <hr>
+                        {% if outputvideo %}
+                            <video controls autoplay>
+                                <source src="http://127.0.0.1:5000/{{outputvideo}}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            
+                            {% if real_suspicious and real_suspicious != "Unidentified" %}
+                            <div style="margin-top: 15px; padding: 15px; background: rgba(255, 68, 68, 0.1); border-radius: 10px; border-left: 4px solid #ff4444; text-align: left;">
+                                <h5 style="color: #ff4444; margin-bottom: 5px; font-weight: 700; font-size: 16px;">
+                                    <i class="fas fa-exclamation-triangle" style="margin-right: 5px;"></i>
+                                    PRIMARY THREAT DETECTED
+                                </h5>
+                                <p style="margin: 0; color: #444; font-size: 14px; background: none; padding: 0; box-shadow: none;">
+                                    The system identified <strong>{{ real_suspicious }}</strong> as the main confirmed activity during this session.
+                                </p>
+                            </div>
+                            {% endif %}
+                            
+                            <a href="/viewframes" class="btn btn-success" style="margin-top: 15px;">
+                                <i class="fas fa-images" style="margin-right: 8px;"></i> 
+                                View Frames
+                            </a>
+                        {% else %}
+                            <div style="text-align: center; padding: 50px 0; color: #999;">
+                                <i class="fas fa-hourglass-half" style="font-size: 64px; margin-bottom: 20px; color: #ddd;"></i>
+                                <p>Waiting for processing</p>
+                                <p style="font-size: 14px;">Submit a video to see results</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap core JS -->
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS -->
+        <script src="http://127.0.0.1:5000/static/js/scripts.js"></script>
+    </body>
+</html>

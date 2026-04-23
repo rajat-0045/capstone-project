@@ -1,0 +1,11 @@
+0,Normal
+1,Abuse
+2,Arrest
+3,Arson
+4,Assault
+5,Burglary
+6,RoadAccidents
+7,Robbery
+8,Shooting
+9,Stealing
+10,Vandalism
